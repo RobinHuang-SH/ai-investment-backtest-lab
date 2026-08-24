@@ -208,7 +208,25 @@ The framework was validated locally on real AKShare front-adjusted data through 
 
 With the frozen defaults, Momentum did not generalize well in this period; Mean Reversion had lower average drawdown but still varied materially by stock. This is a useful negative result, not a prompt to optimize parameters against the test set.
 
-The generated charts compare all three strategies for each configured stock. Datasets and outputs are deliberately ignored by Git so the public repository remains lightweight and reproducible.
+### Equity Curves
+
+The curves are normalized to 1.0 at the beginning of each stock's available history so strategies can be compared on the same scale.
+
+![Normalized equity curves for Buy & Hold, Momentum, and Mean Reversion](docs/images/equity_curve.png)
+
+### Drawdowns
+
+Drawdown measures the decline from each strategy's previous equity peak and makes the depth and duration of losses visible.
+
+![Drawdown comparison for Buy & Hold, Momentum, and Mean Reversion](docs/images/drawdown.png)
+
+### Rolling Sharpe Ratios
+
+The trailing 126-trading-day Sharpe ratio highlights how risk-adjusted performance changes across market regimes.
+
+![Rolling Sharpe ratio comparison](docs/images/rolling_sharpe.png)
+
+The generated charts compare all three strategies for each configured stock. Raw datasets and routine outputs remain ignored by Git; these three curated figure snapshots are versioned under `docs/images/` for portfolio review.
 
 Interpret relative performance together with turnover and drawdown. A strategy that improves headline return but requires far more trading or suffers unstable out-of-sample behavior is not automatically better.
 
