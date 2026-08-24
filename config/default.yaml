@@ -1,0 +1,48 @@
+project:
+  name: ai-investment-backtest-lab
+
+data:
+  symbols:
+    - code: "600519"
+      name: Kweichow Moutai
+    - code: "000001"
+      name: Ping An Bank
+    - code: "300750"
+      name: CATL
+    - code: "601318"
+      name: Ping An Insurance
+    - code: "600036"
+      name: China Merchants Bank
+  start_date: "20180101"
+  end_date: null
+  period: daily
+  adjust: qfq
+  max_retries: 3
+  retry_delay_seconds: 2
+  fallback_to_sina: true
+
+backtest:
+  initial_capital: 1000000
+  commission: 0.0003
+  slippage: 0.0002
+  annualization_factor: 252
+  risk_free_rate: 0.0
+
+strategies:
+  momentum:
+    lookback: 20
+    fast_ma: 20
+    slow_ma: 60
+  mean_reversion:
+    rolling_window: 20
+    entry_zscore: -1.5
+    exit_zscore: 0.0
+
+research:
+  in_sample_start: "2018-01-01"
+  in_sample_end: "2022-12-31"
+  out_of_sample_start: "2023-01-01"
+
+visualization:
+  rolling_sharpe_window: 126
+  dpi: 150
